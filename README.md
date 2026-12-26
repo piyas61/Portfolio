@@ -4,18 +4,16 @@ This portfolio is built with plain HTML, CSS and JavaScript.
 
 ## Files
 
-- `index.html` - website structure and content
-- `project.html` - reusable project page template
-- `project.js` - project content, Esports format switcher, and screenshot viewer
-- `style.css` - layout, colors, responsive design and light/dark themes
-- `script.js` - theme switcher, mobile navigation, scroll effects, profile motion, and copy-email button
-- `public/images/profile.jpg` - profile photo
-- `public/projects/cpp-rental/` - C++ rental screenshots
-- `public/projects/esports/` - Esports Arena screenshots
-- `public/projects/java-rental/` - Java rental screenshots
-- `public/projects/payroll/` - payroll screenshots
-- `public/CV/MD SALA UDDIN_CV.pdf` - downloadable public CV
+- `index.html` - home page structure, personal information and page metadata
+- `project.html` - reusable case study page and screenshot dialog
+- `projects-data.js` - project titles, card summaries, case studies, screenshots and optional repository links
+- `home.js` - builds project cards, counts and Java/C++ filters from the project data
+- `project.js` - fills the case study, format selector, gallery and previous/next links from the project data
+- `script.js` - theme switch, mobile menu, scroll effects and other page interactions
+- `network.js` - animated network background on both pages
+- `style.css` - layout, responsive styles, themes and animations
 - `favicon.svg` - browser tab icon
+- `vercel.json` - Vercel configuration for the static site
 
 ## Run locally
 
