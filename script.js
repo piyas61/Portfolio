@@ -6,6 +6,41 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 );
 
+const typeWord = document.querySelector(".type-word");
+if (typeWord && !prefersReducedMotion.matches) {
+  const words = [
+    "Aspiring developer",
+    "C++ / Java programmer",
+    "Cybersecurity enthusiast",
+  ];
+  let wordIndex = 0;
+  let length = 0;
+  let deleting = false;
+  typeWord.textContent = "";
+
+  function typeNext() {
+    const word = words[wordIndex];
+    if (!deleting && length < word.length) {
+      length++;
+      typeWord.textContent = word.slice(0, length);
+      setTimeout(typeNext, 76);
+    } else if (!deleting) {
+      deleting = true;
+      setTimeout(typeNext, 1450);
+    } else if (length > 0) {
+      length--;
+      typeWord.textContent = word.slice(0, length);
+      setTimeout(typeNext, 40);
+    } else {
+      deleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      setTimeout(typeNext, 220);
+    }
+  }
+
+  typeNext();
+}
+
 document.addEventListener("click", (event) => {
   if (prefersReducedMotion.matches || !(event.target instanceof Element))
     return;
@@ -48,12 +83,58 @@ function closeMenu() {
 }
 
 themeToggle.addEventListener("click", () => {
+  if (document.documentElement.classList.contains("theme-transitioning")) return;
   const isDark = !site.classList.contains("dark");
-  applyTheme(isDark);
+  let themeApplied = false;
+  const updateTheme = () => {
+    if (themeApplied) return;
+    themeApplied = true;
+    applyTheme(isDark);
+    try {
+      localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+    } catch {
+      // The switch still works when browser storage is unavailable.
+    }
+  };
+
+  if (prefersReducedMotion.matches || !document.startViewTransition) {
+    updateTheme();
+    return;
+  }
+
+  const bounds = themeToggle.getBoundingClientRect();
+  const x = bounds.left + bounds.width / 2;
+  const y = bounds.top + bounds.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
+  const root = document.documentElement;
+  root.style.setProperty("--theme-x", `${x}px`);
+  root.style.setProperty("--theme-y", `${y}px`);
+  root.style.setProperty("--theme-radius", `${radius}px`);
+  root.classList.add("theme-transitioning");
   try {
-    localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+    const transition = document.startViewTransition(updateTheme);
+    let fallbackTimer;
+    const finish = () => {
+      if (!themeApplied) updateTheme();
+      clearTimeout(fallbackTimer);
+      root.classList.remove("theme-transitioning");
+    };
+    fallbackTimer = setTimeout(() => {
+      updateTheme();
+      try {
+        transition.skipTransition();
+      } catch {
+        // The transition may already have finished.
+      }
+      finish();
+    }, 1200);
+    transition.finished.then(finish, finish);
   } catch {
-    // The switch still works when browser storage is unavailable.
+    root.classList.remove("theme-transitioning");
+    updateTheme();
   }
 });
 
@@ -86,7 +167,7 @@ document.addEventListener("click", (event) => {
 
 if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
   const revealItems = document.querySelectorAll(
-    ".hero-copy > *, .hero-visual, .section-heading, .about-grid, .skill-item, .learning-note, .project-card, .journey-item, .contact-section > *, .case-header > *, .case-study > *, .project-next",
+           ".section-heading, .about-grid, .skill-item, .learning-note, .project-card, .journey-item, .contact-section > *",
   );
   revealItems.forEach((item) => {
     item.classList.add("reveal");
@@ -111,6 +192,65 @@ if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
     { threshold: 0.01, rootMargin: "0px 0px 8% 0px" },
   );
   revealItems.forEach((item) => observer.observe(item));
+}
+
+const homeSections = [...navLinks.querySelectorAll('a[href^="#"]')]
+  .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+  .filter(({ section }) => section);
+if (homeSections.length) {
+  let scheduled = false;
+  function updateScrollspy() {
+    scheduled = false;
+    const marker = window.innerHeight * 0.38;
+    const active = homeSections.find(({ section }) => {
+      const bounds = section.getBoundingClientRect();
+      return bounds.top <= marker && bounds.bottom > marker;
+    });
+    homeSections.forEach(({ link }) => {
+      if (link === active?.link) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  function queueScrollspy() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(updateScrollspy);
+  }
+  window.addEventListener("scroll", queueScrollspy, { passive: true });
+  window.addEventListener("resize", queueScrollspy);
+  window.addEventListener("load", queueScrollspy);
+  queueScrollspy();
+}
+
+const readingProgress = document.querySelector(".reading-progress span");
+if (readingProgress) {
+  let scheduled = false;
+  function updateReadingProgress() {
+    scheduled = false;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const fraction = maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 1;
+    readingProgress.style.transform = `scaleX(${fraction})`;
+  }
+  function queueReadingProgress() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(updateReadingProgress);
+  }
+  window.addEventListener("scroll", queueReadingProgress, { passive: true });
+  window.addEventListener("resize", queueReadingProgress);
+  window.addEventListener("load", queueReadingProgress);
+  queueReadingProgress();
+}
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.querySelectorAll(".project-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      if (prefersReducedMotion.matches) return;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+      card.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+    });
+  });
 }
 
 const heroVisual = document.querySelector(".hero-visual");
@@ -171,4 +311,27 @@ if (copyEmailButton) {
       feedback.textContent = "";
     }, 2400);
   });
+}
+const transitionCards = document.querySelectorAll(".project-card");
+if (transitionCards.length) {
+  const clearTransitionTitles = () => {
+    transitionCards.forEach((card) => {
+      card.querySelector("h3").style.viewTransitionName = "";
+    });
+  };
+
+  window.addEventListener("pageswap", (event) => {
+    clearTransitionTitles();
+    if (!event.viewTransition || prefersReducedMotion.matches) return;
+    const destination = event.activation?.entry?.url;
+    if (!destination) return;
+    const target = new URL(destination);
+    if (target.origin !== location.origin || !target.pathname.endsWith("/project.html")) return;
+    const card = [...transitionCards].find((item) =>
+      !item.hidden && item.querySelector(".project-detail-link").href === target.href,
+    );
+    if (card) card.querySelector("h3").style.viewTransitionName = "project-title";
+  });
+
+  window.addEventListener("pagereveal", clearTransitionTitles);
 }

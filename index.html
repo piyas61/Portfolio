@@ -17,6 +17,11 @@
       property="og:description"
       content="C++ and Java projects by MD Sala Uddin, an Applied Science student interested in software development and cybersecurity."
     />
+    <!-- Replace this placeholder with a public absolute image URL before sharing. -->
+    <meta
+      property="og:image"
+      content="https://portfolio-piyas61.vercel.app/public/images/profile.jpg"
+    />
     <meta name="twitter:card" content="summary" />
     <meta
       name="twitter:title"
@@ -35,10 +40,24 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="projects-data.js" defer></script>
+    <script src="home.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="network.js" defer></script>
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "where": { "selector_matches": ".project-detail-link" },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div class="site dark">
+      <canvas id="network" aria-hidden="true"></canvas>
       <a class="skip-link" href="#main-content">Skip to content</a>
       <header class="navbar" id="top">
         <a class="brand" href="#top" aria-label="MD Sala Uddin home"
@@ -80,6 +99,11 @@
               opportunities
             </p>
             <h1>Building my path in <em>technology.</em></h1>
+            <p class="hero-type">
+              <span aria-hidden="true">&gt;</span>
+              <span class="type-word">Aspiring developer</span
+              ><span class="type-caret" aria-hidden="true">_</span>
+            </p>
             <p class="hero-text">
               I&apos;m MD Sala Uddin, an aspiring computer scientist and
               cybersecurity enthusiast exploring software development one
@@ -142,7 +166,7 @@
                 from my first console applications to the ideas I&apos;m still
                 developing.
               </p>
-              <a class="text-link" href="#contact"
+              <a class="text-link" href="#journey"
                 >More about my journey <span>↗</span></a
               >
             </div>
@@ -155,23 +179,17 @@
             <h2>Tools I&apos;m learning</h2>
           </div>
           <div class="skills-grid">
+            <div class="skill-item"><span>01</span><strong>C</strong></div>
+            <div class="skill-item"><span>02</span><strong>C++</strong></div>
+            <div class="skill-item"><span>03</span><strong>Java</strong></div>
             <div class="skill-item">
-              <span>01</span><strong>C</strong><span>↗</span>
+              <span>04</span><strong>HTML &amp; CSS</strong>
             </div>
             <div class="skill-item">
-              <span>02</span><strong>C++</strong><span>↗</span>
+              <span>05</span><strong>JavaScript</strong>
             </div>
             <div class="skill-item">
-              <span>03</span><strong>Java</strong><span>↗</span>
-            </div>
-            <div class="skill-item">
-              <span>04</span><strong>HTML &amp; CSS</strong><span>↗</span>
-            </div>
-            <div class="skill-item">
-              <span>05</span><strong>JavaScript</strong><span>↗</span>
-            </div>
-            <div class="skill-item">
-              <span>06</span><strong>Git &amp; GitHub</strong><span>↗</span>
+              <span>06</span><strong>Git &amp; GitHub</strong>
             </div>
           </div>
           <div class="learning-note">
@@ -189,126 +207,20 @@
               <span class="section-number">04</span>
               <h2>Selected projects</h2>
             </div>
-            <span class="project-count">04 PROJECTS</span>
+            <span class="project-count" aria-live="polite">04 PROJECTS</span>
           </div>
-          <div class="projects-grid">
-            <article class="project-card">
-              <div class="project-number">01</div>
-              <div>
-                <h3>E-sports Arena</h3>
-                <p>
-                  A Java desktop app for esports tournaments, from team
-                  registration and bracket generation to scheduling, score
-                  review, standings and reports.
-                </p>
-                <div class="tag-list">
-                  <span>Java</span><span>Swing</span><span>Maven</span>
-                </div>
-                <div
-                  class="project-flow"
-                  aria-label="Teams to matches to winner"
-                >
-                  <span>Teams</span><i aria-hidden="true"></i
-                  ><span>Matches</span><i aria-hidden="true"></i
-                  ><span>Winner</span>
-                </div>
-                <a
-                  class="project-detail-link"
-                  href="project.html?id=esports"
-                  aria-label="View E-sports Arena case study"
-                  >View case study <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </article>
-            <article class="project-card">
-              <div class="project-number">02</div>
-              <div>
-                <h3>Payroll Management System</h3>
-                <p>
-                  A Java Swing desktop app for employee records, controlled
-                  salaries and monthly payroll. It calculates allowances,
-                  deductions and net pay, with PDF payslips, reports and
-                  Administrator/HR access.
-                </p>
-                <div class="tag-list">
-                  <span>Java</span><span>Swing</span><span>CSV</span>
-                </div>
-                <div
-                  class="project-flow"
-                  aria-label="Employees to pay run to payslip"
-                >
-                  <span>Employees</span><i aria-hidden="true"></i
-                  ><span>Pay run</span><i aria-hidden="true"></i
-                  ><span>Payslip</span>
-                </div>
-                <a
-                  class="project-detail-link"
-                  href="project.html?id=payroll"
-                  aria-label="View Payroll Management System case study"
-                  >View case study <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </article>
-            <article class="project-card">
-              <div class="project-number">03</div>
-              <div>
-                <h3>Vehicle Rental Management System — Java</h3>
-                <p>
-                  A Java Swing rental app with guided bookings, vehicle
-                  recommendations, reservations, returns, receipts, revenue
-                  charts and CSV backups.
-                </p>
-                <div class="tag-list">
-                  <span>Java</span><span>Swing</span><span>Maven</span>
-                </div>
-                <div
-                  class="project-flow"
-                  aria-label="Select to reserve to return"
-                >
-                  <span>Select</span><i aria-hidden="true"></i
-                  ><span>Reserve</span><i aria-hidden="true"></i
-                  ><span>Return</span>
-                </div>
-                <a
-                  class="project-detail-link"
-                  href="project.html?id=java-rental"
-                  aria-label="View Java vehicle rental case study"
-                  >View case study <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </article>
-            <article class="project-card">
-              <div class="project-number">04</div>
-              <div>
-                <h3>Vehicle Rental Management System — C++</h3>
-                <p>
-                  A C++ console system for a rental business, with vehicle,
-                  customer and driver records, reservations, returns, fee
-                  calculations, receipts, reports and CSV storage.
-                </p>
-                <div class="tag-list">
-                  <span>C++</span><span>OOP</span><span>CSV</span>
-                </div>
-                <div
-                  class="project-flow"
-                  aria-label="Inventory to booking to return"
-                >
-                  <span>Inventory</span><i aria-hidden="true"></i
-                  ><span>Booking</span><i aria-hidden="true"></i
-                  ><span>Return</span>
-                </div>
-                <a
-                  class="project-detail-link"
-                  href="project.html?id=cpp-rental"
-                  aria-label="View C++ vehicle rental case study"
-                  >View case study <span aria-hidden="true">↗</span></a
-                >
-              </div>
-            </article>
-          </div>
+          <div
+            class="project-filters"
+            role="group"
+            aria-label="Filter projects"
+          ></div>
+          <div class="projects-grid"></div>
         </section>
 
-        <section class="content-section section-shell education-section">
+        <section
+          class="content-section section-shell education-section"
+          id="journey"
+        >
           <div class="section-heading">
             <span class="section-number">05</span>
             <h2>Education &amp; journey</h2>

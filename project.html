@@ -13,11 +13,15 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="projects-data.js" defer></script>
+    <script src="project.js" defer blocking="render"></script>
     <script src="script.js" defer></script>
-    <script src="project.js" defer></script>
+    <script src="network.js" defer></script>
   </head>
   <body>
     <div class="site dark">
+      <div class="reading-progress" aria-hidden="true"><span></span></div>
+      <canvas id="network" aria-hidden="true"></canvas>
       <a class="skip-link" href="#main-content">Skip to content</a>
       <header class="navbar" id="top">
         <a class="brand" href="index.html#top" aria-label="MD Sala Uddin home"
@@ -143,7 +147,7 @@
             <p class="case-summary">Select a screenshot to view it larger.</p>
             <div class="project-gallery" id="project-gallery"></div>
           </section>
-          <p class="case-note">
+          <p class="case-note" id="project-repository">
             The repository is not linked here. This page provides a public
             overview of the project.
           </p>
